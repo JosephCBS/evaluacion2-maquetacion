@@ -3,8 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- TODO (issue #2): cambia el título por el nombre de tu proyecto -->
-  <title>Plantilla Evaluación 2</title>
+  <title>Páginas Abiertas</title>
 
   <!-- Bootstrap 5.3 por CDN. Tu hoja de estilos va DESPUÉS para poder personalizarlo. -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
@@ -13,29 +12,94 @@
 </head>
 <body>
 
-  <!--
-    TODO (issue #2): estructura de la página. Consulta ISSUES.md, la guía y la
-    página de tu empresa en el Manual de marca: ahí dice cómo va la navbar,
-    el hero, cuántas columnas tiene el catálogo y de qué lado va la imagen
-    de "acerca de".
+  <a class="visually-hidden-focusable position-absolute top-0 start-0 z-3 bg-white p-2" href="#contenido">Saltar al contenido</a>
+  <header class="sticky-top">
+    <nav class="navbar navbar-expand-lg" aria-label="Navegación principal">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="#contenido">Páginas Abiertas</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir o cerrar menú">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="#seccion-catalogo">Catálogo</a></li>
+            <li class="nav-item"><a class="nav-link" href="#acerca">Nosotros</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
 
-    1. Enlace "Saltar al contenido" que lleve a #contenido.
-    2. header con la navbar de Bootstrap que se pliega en celular
-       (navbar-expand-lg, navbar-toggler accesible, div.collapse).
-    3. main id="contenido" con:
-       - Una sección de presentación con el ÚNICO h1 de la página.
-       - Sección del catálogo (section + aria-labelledby + h2) con:
-           * Grupo de filtros: div.btn-group role="group" aria-label="..."
-             con un botón "todas" y uno por categoría:
-             <button type="button" class="btn btn-outline-primary" data-categoria="..." aria-pressed="false">
-           * label + input type="search" id="buscador"
-           * label + select id="orden" con las opciones
-             nombre-asc, valor-asc y valor-desc
-           * p id="contador" aria-live="polite"
-           * div id="catalogo" class="row ..." (aquí JS pinta las tarjetas)
-       - section id="acerca" (aria-labelledby + h2) con una grilla de 2 columnas.
-    4. footer.
-  -->
+  <main id="contenido" tabindex="-1">
+    <section class="presentacion py-4" aria-labelledby="titulo-principal">
+      <div class="container">
+        <div class="row align-items-center g-4">
+          <div class="col-md-6">
+            <h1 id="titulo-principal">Libros para leer, aprender y soñar</h1>
+            <p>Biblioteca escolar para todos</p>
+            <a class="btn btn-primary" href="#seccion-catalogo">Ver libros</a>
+          </div>
+          <div class="col-md-6">
+            <img class="img-fluid rounded w-100" src="img/placeholder.svg" alt="Imagen de presentación de Páginas Abiertas">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container py-4" id="seccion-catalogo" aria-labelledby="titulo-catalogo">
+      <h2 id="titulo-catalogo">Catálogo</h2>
+      <div class="row g-3 align-items-end">
+        <div class="col-lg-auto">
+          <div class="btn-group filtros" role="group" aria-label="Filtrar libros por categoría">
+            <button class="btn btn-outline-primary" type="button" data-categoria="todas" aria-pressed="false">Todas</button>
+            <button class="btn btn-outline-primary" type="button" data-categoria="novela" aria-pressed="false">Novela</button>
+            <button class="btn btn-outline-primary" type="button" data-categoria="ciencia" aria-pressed="false">Ciencia</button>
+            <button class="btn btn-outline-primary" type="button" data-categoria="historia" aria-pressed="false">Historia</button>
+            <button class="btn btn-outline-primary" type="button" data-categoria="infantil" aria-pressed="false">Infantil</button>
+          </div>
+        </div>
+        <div class="col-md">
+          <label class="form-label" for="buscador">Buscar libros</label>
+          <input class="form-control" type="search" id="buscador" placeholder="Buscar…">
+        </div>
+        <div class="col-md">
+          <label class="form-label" for="orden">Ordenar por</label>
+          <select class="form-select" id="orden">
+            <option value="nombre-asc">Nombre (A–Z)</option>
+            <option value="valor-asc">Menos páginas</option>
+            <option value="valor-desc">Más páginas</option>
+          </select>
+        </div>
+      </div>
+      <p class="my-3" id="contador" aria-live="polite"></p>
+      <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-3" id="catalogo"></div>
+    </section>
+
+    <section class="container py-4" id="acerca" aria-labelledby="titulo-acerca">
+      <div class="row align-items-center g-4">
+        <div class="col-md-6">
+          <h2 id="titulo-acerca">Nuestra biblioteca</h2>
+          <p>Páginas Abiertas es la biblioteca del colegio. Prestamos libros a estudiantes, docentes y familias por 15 días, y cada mes organizamos un club de lectura.</p>
+        </div>
+        <div class="col-md-6">
+          <img class="img-fluid rounded w-100" src="img/placeholder.svg" alt="Imagen de la biblioteca escolar">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="py-4" id="contacto">
+    <div class="container">
+      <h2 class="h5">Contacto</h2>
+      <address class="mb-0">
+        Colegio Los Andes, calle 50 n.° 12-20, Dosquebradas<br>
+        <a class="text-white" href="tel:+576063304411">606 330 4411</a><br>
+        Lunes a viernes de 7:00 a. m. a 3:00 p. m.<br>
+        <a class="text-white" href="mailto:biblioteca@colegiolosandes.edu.co">biblioteca@colegiolosandes.edu.co</a>
+      </address>
+    </div>
+  </footer>
 
   <!-- Bootstrap JS (necesario para que la navbar se pliegue) -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
