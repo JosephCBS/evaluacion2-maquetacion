@@ -86,3 +86,7 @@ footer :focus-visible {
     border-radius: var(--bs-border-radius);
   }
 }
+
+.saltar {
+  z-index: 1030;
+}
