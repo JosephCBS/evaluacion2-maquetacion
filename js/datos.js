@@ -1,47 +1,29 @@
-/*
- * datos.js - Los datos de tu tema
- * Los datos viven aquí, separados de la interfaz. app.js los recorre
- * y construye las tarjetas: nunca se escriben tarjetas a mano en el HTML.
- *
- * TODO (issue #1):
- *
- * 1. Completa configuracion:
- *      titulo         nombre de tu proyecto
- *      campoOrden     nombre de la propiedad NUMÉRICA que se usa para ordenar
- *                     (precio, duracionMinutos, paginas...). Se elige en la guía.
- *      etiquetaValor  cómo se muestra ese número en la tarjeta ("Precio", "Duración")
- *
- * 2. Llena items con los 12 elementos de la página de Contenido de tu
- *    empresa en el Manual de marca (nombres, categorías y valores exactos).
- *    TODOS con las mismas propiedades:
- *      id           número, único
- *      nombre       texto
- *      categoria    texto (mínimo 3 categorías, cada una con 2 o más elementos)
- *      descripcion  texto corto
- *      imagen       ruta en img/ (que exista) o URL que empiece por https://
- *      la propiedad de campoOrden (número)
- *      y los 2 campos propios que indica tu tema en la guía
- *
- * La información es ficticia: la entrega la empresa en el manual.
- * Puedes usar img/placeholder.svg mientras consigues imágenes.
- */
-
 const configuracion = {
-  titulo: '',
-  campoOrden: '',
-  etiquetaValor: ''
+  titulo: 'Páginas Abiertas',
+  campoOrden: 'paginas',
+  etiquetaValor: 'Páginas'
 };
 
 const items = [
-  // Ejemplo de la forma (tema Mercado campesino). Bórralo y escribe los tuyos.
-  // {
-  //   id: 1,
-  //   nombre: 'Mora de Castilla',
-  //   categoria: 'frutas',
-  //   descripcion: 'Mora fresca de las veredas de Santa Rosa de Cabal.',
-  //   imagen: 'img/placeholder.svg',
-  //   precio: 6500,
-  //   unidad: 'libra',
-  //   municipio: 'Santa Rosa de Cabal'
-  // },
-];
+  ['El viejo y el mar', 'novela', 'Un pescador y su lucha con un pez gigante.', 128, 'Ernest Hemingway', 'disponible'],
+  ['María', 'novela', 'Clásico de la literatura colombiana.', 340, 'Jorge Isaacs', 'prestado'],
+  ['El principito', 'novela', 'Un pequeño príncipe que viaja entre planetas.', 96, 'Antoine de Saint-Exupéry', 'disponible'],
+  ['Breve historia del tiempo', 'ciencia', 'El universo explicado para todos.', 256, 'Stephen Hawking', 'disponible'],
+  ['El gen egoísta', 'ciencia', 'La evolución vista desde los genes.', 400, 'Richard Dawkins', 'prestado'],
+  ['Cosmos', 'ciencia', 'Un viaje por la historia de la ciencia.', 366, 'Carl Sagan', 'disponible'],
+  ['Historia de Colombia', 'historia', 'De la época precolombina a hoy.', 512, 'Varios autores', 'disponible'],
+  ['El diario de Ana Frank', 'historia', 'El diario de una niña en la Segunda Guerra.', 352, 'Ana Frank', 'prestado'],
+  ['Sapiens', 'historia', 'Breve historia de la humanidad.', 496, 'Yuval Noah Harari', 'disponible'],
+  ['Donde viven los monstruos', 'infantil', 'Max viaja a una isla de monstruos.', 48, 'Maurice Sendak', 'disponible'],
+  ['Cuentos de la selva', 'infantil', 'Relatos con animales de la selva.', 120, 'Horacio Quiroga', 'disponible'],
+  ['Matilda', 'infantil', 'Una niña lectora con poderes especiales.', 240, 'Roald Dahl', 'prestado']
+].map(([nombre, categoria, descripcion, paginas, autor, disponible], indice) => ({
+  id: indice + 1,
+  nombre,
+  categoria,
+  descripcion,
+  imagen: 'img/placeholder.svg',
+  paginas,
+  autor,
+  disponible
+}));
